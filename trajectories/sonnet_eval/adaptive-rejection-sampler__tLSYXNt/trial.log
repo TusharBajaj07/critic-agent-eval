@@ -1,0 +1,2 @@
+Using prebuilt image: alexgshaw/adaptive-rejection-sampler:20251031
+Trial adaptive-rejection-sampler__tLSYXNt failed: EOF while parsing an object at line 1 column 21

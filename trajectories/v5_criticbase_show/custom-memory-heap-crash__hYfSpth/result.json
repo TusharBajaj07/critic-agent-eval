@@ -1,0 +1,87 @@
+{
+    "id": "a76d4dad-a5cd-4383-9df1-9cefb8e1d726",
+    "task_name": "custom-memory-heap-crash",
+    "trial_name": "custom-memory-heap-crash__hYfSpth",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/v5_criticbase_show/custom-memory-heap-crash__hYfSpth",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "custom-memory-heap-crash"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "fba0e3be977223b1f8c182da8411663258f83b3563dd5dcd12beae87762ccabf",
+    "config": {
+        "task": {
+            "path": "custom-memory-heap-crash",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "custom-memory-heap-crash__hYfSpth",
+        "trials_dir": "jobs/v5_criticbase_show",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Criticbase.harbor_agent_v5:PydanticAIMCPAgentWithCritics",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "d8cd3966-ed91-4c6d-ac2a-0dd9459e7846"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp-with-critics",
+        "version": "0.3.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "exception_info": {
+        "exception_type": "AttributeError",
+        "exception_message": "'CriticConcern' object has no attribute 'critic_type'",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 362, in run\n    await self._execute_agent()\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 251, in _execute_agent\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py\", line 5205, in run\n    escalated = check_escalated_concerns(orchestrator.state)\n  File \"/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py\", line 2862, in check_escalated_concerns\n    if c.critic_type == concern.critic_type\n       ^^^^^^^^^^^^^\nAttributeError: 'CriticConcern' object has no attribute 'critic_type'\n",
+        "occurred_at": "2026-02-16T05:32:36.758763"
+    },
+    "started_at": "2026-02-15T23:40:55.773645Z",
+    "finished_at": "2026-02-16T00:02:41.694726Z",
+    "environment_setup": {
+        "started_at": "2026-02-15T23:40:55.780180Z",
+        "finished_at": "2026-02-15T23:42:40.576074Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-02-15T23:42:40.576145Z",
+        "finished_at": "2026-02-15T23:42:43.839047Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-02-15T23:42:43.839663Z",
+        "finished_at": "2026-02-16T00:02:36.756514Z"
+    },
+    "verifier": null
+}

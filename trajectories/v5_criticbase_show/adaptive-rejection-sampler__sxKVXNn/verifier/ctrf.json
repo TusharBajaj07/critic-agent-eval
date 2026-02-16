@@ -1,0 +1,104 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 9,
+            "passed": 8,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1771199842.5681746,
+            "stop": 1771199847.4718006
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_ars_function_exists",
+                "status": "passed",
+                "duration": 0.0015968349998729536,
+                "start": 1771199843.3430562,
+                "stop": 1771199843.3459482,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_can_generate_standard_distribution_samples",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 1.0968900419993588,
+                "start": 1771199843.3462398,
+                "stop": 1771199844.4702797,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_can_generate_standard_distribution_samples():\n        \"\"\"Test implementation can generate samples from standard distributions.\"\"\"\n        app_dir = Path(\"/app\")\n    \n        # Test R implementation by sourcing ars.R and running tests\n        test_code_r = \"\"\"\n    library(stats)\n    \n    # Source the required ars.R file\n    source(\"ars.R\")\n    \n    # Test normal distribution sampling\n    normal_density <- function(x) {\n        dnorm(x, mean = 0, sd = 1)\n    }\n    \n    # Try to generate samples\n    tryCatch({\n        samples <- ars(normal_density, c(-5, 5), n = 1000)\n    \n        if (length(samples) >= 900) {  # Allow some tolerance\n            mean_val <- mean(samples)\n            std_val <- sd(samples)\n    \n            if (abs(mean_val) < 0.2 && std_val > 0.8 && std_val < 1.2) {\n                cat(\"PASS: Generated valid normal samples\\n\")\n            } else {\n                cat(\"ERROR: Mean or std out of range\\n\")\n            }\n        } else {\n            cat(\"ERROR: Insufficient samples generated\\n\")\n        }\n    }, error = function(e) {\n        cat(\"ERROR: Failed to generate samples:\", conditionMessage(e), \"\\n\")\n    })\n    \"\"\"\n    \n        # Run R test\n        test_file = app_dir / \"test_normal_sampler.R\"\n        test_file.write_text(test_code_r)\n        try:\n            result = subprocess.run(\n                [\"Rscript\", str(test_file)],\n                capture_output=True,\n                text=True,\n                cwd=str(app_dir),\n                timeout=30,\n            )\n            output = result.stdout + result.stderr\n>           assert \"PASS\" in output, (\n                f\"Failed to generate valid normal samples. Output: {output}\"\n            )\nE           AssertionError: Failed to generate valid normal samples. Output: [INFO] Starting Adaptive Rejection Sampling\nE             [INFO] Requested samples: 1000\nE             [INFO] Domain: [-5.000000, 5.000000]\nE             [DEBUG] Validating inputs...\nE             [INFO] Sample size n=1000 is valid\nE             [INFO] logf is a valid function\nE             [INFO] Domain [-5.000000, 5.000000] is valid\nE             [INFO] Starting points -1, 1 are valid\nE             [DEBUG] Initial support points: -1, 1\nE             [DEBUG] Log density values: 0.242, 0.242\nE             [DEBUG] Derivatives: 0.242, -0.242\nE             [DEBUG] Checking log-concavity at points: -1, 1 \nE             [INFO] Log-concavity check passed\nE             [DEBUG] Iteration 1: 2 support points, 1 intersection points\nE             [DEBUG] Checking log-concavity at points: -0.332665027844752 \nE             [INFO] Log-concavity check passed\nE             [DEBUG] Added support point x=-0.332665, logf=0.377467\nE             [DEBUG] Checking log-concavity at points: -2.19210672039129 \nE             [ERROR] Log-concavity violated at x=-2.192107 (second derivative = 0.137348)\nE             ERROR: Failed to generate samples: Distribution is not log-concave \nE             \nE           assert 'PASS' in '[INFO] Starting Adaptive Rejection Sampling\\n[INFO] Requested samples: 1000\\n[INFO] Domain: [-5.000000, 5.000000]\\n[D...d at x=-2.192107 (second derivative = 0.137348)\\nERROR: Failed to generate samples: Distribution is not log-concave \\n'\n\n/tests/test_outputs.py:81: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_has_test_function",
+                "status": "passed",
+                "duration": 0.0014419580011235666,
+                "start": 1771199844.470715,
+                "stop": 1771199844.4723203,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_formal_testing_with_known_truth",
+                "status": "passed",
+                "duration": 1.1111991249999846,
+                "start": 1771199844.4724963,
+                "stop": 1771199845.5843885,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_sample_files_generated",
+                "status": "passed",
+                "duration": 0.023536084000625124,
+                "start": 1771199845.5850472,
+                "stop": 1771199845.60879,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_implementation_is_modular",
+                "status": "passed",
+                "duration": 0.0007529989998147357,
+                "start": 1771199845.6090076,
+                "stop": 1771199845.6099083,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_implementation_handles_errors",
+                "status": "passed",
+                "duration": 0.0003997080002591247,
+                "start": 1771199845.6100717,
+                "stop": 1771199845.610582,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_input_validation_functionality",
+                "status": "passed",
+                "duration": 0.8769407920008234,
+                "start": 1771199845.6107426,
+                "stop": 1771199846.4881763,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_log_concavity_functionality",
+                "status": "passed",
+                "duration": 0.981179541999154,
+                "start": 1771199846.4886556,
+                "stop": 1771199847.4702957,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

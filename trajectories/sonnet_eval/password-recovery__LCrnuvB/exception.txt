@@ -1,0 +1,71 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py", line 413, in _messages_create
+    return await self.client.beta.messages.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/resources/beta/messages/messages.py", line 2734, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+    ...<33 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1992, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_base_client.py", line 1777, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 227981 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFeX1CoMpFAxUuF6v7D'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Basemodel/harbor_agent.py", line 378, in run
+    async for event in agent.run_stream_events(instruction, deps=deps, usage_limits=usage_limits):
+    ...<27 lines>...
+                    traj_logger.on_text(output)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 974, in _run_stream_events
+    result = await task
+             ^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 949, in run_agent
+    return await self.run(
+           ^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 278, in run
+    async with node.stream(agent_run.ctx) as stream:
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 467, in stream
+    async with ctx.deps.model.request_stream(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        message_history, model_settings, model_request_parameters, run_context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as streamed_response:
+    ^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py", line 330, in request_stream
+    response = await self._messages_create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        messages, True, cast(AnthropicModelSettings, model_settings or {}), model_request_parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py", line 436, in _messages_create
+    raise ModelHTTPError(status_code=status_code, model_name=self.model_name, body=e.body) from e
+pydantic_ai.exceptions.ModelHTTPError: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 227981 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFeX1CoMpFAxUuF6v7D'}

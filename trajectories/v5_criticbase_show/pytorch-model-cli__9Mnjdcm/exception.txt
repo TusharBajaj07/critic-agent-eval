@@ -1,0 +1,70 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anyio/streams/memory.py", line 117, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anyio/streams/memory.py", line 112, in receive_nowait
+    raise WouldBlock
+anyio.WouldBlock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py", line 5282, in run
+    result = await agent.run(
+             ^^^^^^^^^^^^^^^^
+        current_prompt, deps=deps, usage_limits=usage_limits, model_settings=model_settings
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 274, in run
+    async for node in agent_run:
+    ...<4 lines>...
+                await event_stream_handler(_agent_graph.build_run_context(agent_run.ctx), stream)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/run.py", line 181, in __anext__
+    task = await anext(self._graph_run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 471, in __anext__
+    self._next = await self._iterator.asend(self._next)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 577, in iter_graph
+    async for task_result in self.iter_stream_receiver:  # pragma: no branch
+    ...<77 lines>...
+            break
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anyio/abc/_streams.py", line 41, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anyio/streams/memory.py", line 125, in receive
+    await receive_event.wait()
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1789, in wait
+    await self._event.wait()
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 506, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/timeouts.py", line 116, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 260, in _execute_agent
+    raise AgentTimeoutError(
+        f"Agent execution timed out after {self._agent_timeout_sec} seconds"
+    ) from e
+harbor.trial.trial.AgentTimeoutError: Agent execution timed out after 900.0 seconds

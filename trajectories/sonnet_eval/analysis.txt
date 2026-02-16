@@ -1,0 +1,404 @@
+================================================================================
+SONNET 4 TERMINAL-BENCH 2.0 EVALUATION ANALYSIS
+================================================================================
+
+Author: Agent Engineer Analysis
+Date: 2026-01-31
+Model: Claude Sonnet 4 (claude-sonnet-4-20250514)
+Dataset: Terminal-Bench 2.0 (First 25 tasks, 2 runs each)
+Total Trials: 50
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+
+Overall Performance:
+- Total Trials: 50
+- Successful (reward=1.0): 14 trials (28%)
+- Failed with reward=0: 22 trials (44%)
+- Failed with exception: 24 trials (48%)
+- Mean Reward: 0.28
+
+Exception Breakdown:
+- AgentTimeoutError: 11 trials (46% of errors)
+- ValueError (JSON parsing): 6 trials (25% of errors)
+- ModelHTTPError (token limit): 5 trials (21% of errors)
+- DaytonaError (infrastructure): 1 trial (4% of errors)
+- ReadError (network): 1 trial (4% of errors)
+
+================================================================================
+2. ERROR CLASSIFICATION & ROOT CAUSE ANALYSIS
+================================================================================
+
+2.1 AgentTimeoutError (11 trials - 46% of exceptions)
+------------------------------------------------------------------------
+Tasks affected: path-tracing (2x), torch-tensor-parallelism (2x),
+                caffe-cifar-10 (2x), path-tracing-reverse, prove-plus-comm,
+                feal-linear-cryptanalysis, write-compressor, break-filter-js-from-html
+
+Root Causes:
+- Complex iterative problem-solving requiring many attempts
+- Agent gets stuck in trial-and-error loops
+- Long-running computations (rendering, training) exhausting timeout
+- Timeout values: 900s, 1200s, 1800s depending on task complexity
+
+Pattern: The agent tends to make incremental improvements but doesn't
+converge to a working solution within the time limit. It often gets
+close but runs out of time just before finding the final fix.
+
+2.2 ValueError - JSON Parsing (6 trials - 25% of exceptions)
+------------------------------------------------------------------------
+Tasks affected: gpt2-codegolf, llm-inference-batching-scheduler (2x),
+                adaptive-rejection-sampler (2x), distribution-search
+
+Error message: "EOF while parsing an object at line 1 column XX"
+
+Root Cause: The model's tool call output is being truncated mid-stream,
+resulting in incomplete JSON being parsed. This appears to be a bug in
+the pydantic-ai message handling where tool call arguments get cut off.
+
+This is likely a harness/infrastructure issue rather than agent capability.
+
+2.3 ModelHTTPError - Token Limit (5 trials - 21% of exceptions)
+------------------------------------------------------------------------
+Tasks affected: reshard-c4-data, write-compressor, password-recovery (2x),
+                distribution-search
+
+Error messages show prompts exceeding 200k token limit:
+- reshard-c4-data: 226,047 tokens
+- write-compressor: 213,184 tokens
+- password-recovery: 227,981 tokens
+
+Root Causes:
+- Large file contents being read into context
+- Long execution histories with verbose tool outputs
+- No context window management/truncation
+
+Pattern: These tasks involve reading large files or generating extensive
+outputs that accumulate in the conversation history until hitting limits.
+
+2.4 Infrastructure Errors (2 trials - 8% of exceptions)
+------------------------------------------------------------------------
+- DaytonaError: Failed to execute session command (regex-chess)
+- ReadError: HTTP connection dropped mid-stream (feal-linear-cryptanalysis)
+
+These are transient infrastructure issues, not agent capability problems.
+
+================================================================================
+3. TASK DIFFICULTY & SUCCESS PATTERNS
+================================================================================
+
+3.1 Consistently Successful Tasks (100% success rate - 2/2 runs)
+------------------------------------------------------------------------
+Task                          Tokens Used    Execution Time
+log-summary-date-ranges       385k           ~96s
+pytorch-model-cli             ~250k          ~120s
+portfolio-optimization        ~200k          ~90s
+modernize-scientific-stack    ~180k          ~80s
+pypi-server                   ~220k          ~100s
+custom-memory-heap-crash      ~300k          ~150s
+prove-plus-comm               ~190k          ~85s (1 run succeeded)
+
+Characteristics:
+- Clear, well-defined problem statements
+- Straightforward implementation patterns
+- Standard library/tool usage
+- Verification is deterministic
+- Problem can be solved in one logical pass
+
+3.2 Consistently Failed Tasks (0% success rate - 0/2 runs)
+------------------------------------------------------------------------
+Task                          Failure Mode        Likely Difficulty
+path-tracing                  Timeout (2x)        Graphics/rendering complexity
+path-tracing-reverse          Timeout + fail      Reverse engineering + graphics
+torch-tensor-parallelism      Timeout (2x)        Distributed systems complexity
+caffe-cifar-10                Timeout (2x)        ML training/configuration
+feal-linear-cryptanalysis     ReadError + Timeout Cryptographic analysis
+regex-chess                   DaytonaError + fail Algorithmic complexity (chess)
+winning-avg-corewars          Completed but 0     Domain-specific (CoreWars)
+merge-diff-arc-agi-task       Completed but 0     Complex git + algorithm
+break-filter-js-from-html     Timeout + fail      Security/XSS exploitation
+mteb-retrieve                 Completed but 0     Exact embedding retrieval
+
+3.3 Variable Success Tasks (50% - 1/2 runs succeeded)
+------------------------------------------------------------------------
+Task                     Success Run              Failure Run
+largest-eigenval         1.0 (optimized)          0.0 (failed speedup[8])
+gpt2-codegolf           ValueError (JSON)         0.0 (completed)
+llm-inference-batching   ValueError (2x)          (both failed)
+adaptive-rejection       ValueError (2x)          (both failed)
+
+================================================================================
+4. BEHAVIORAL PATTERNS - WHY THE AGENT FAILS
+================================================================================
+
+4.1 Pattern: Trial-and-Error Loops Without Convergence
+------------------------------------------------------------------------
+Example: break-filter-js-from-html (133 steps, 2.6M tokens, failed)
+
+The agent systematically tries many XSS bypass techniques:
+- meta refresh with javascript:
+- link tags with javascript: URLs
+- form action with javascript:
+- CSS @import with javascript:
+- SVG animateTransform events
+- Various encoding tricks
+
+Issue: Each attempt is tested, fails, and the agent tries another
+variation without stepping back to analyze WHY it's failing. The
+agent lacks the ability to reason about BeautifulSoup's parsing
+behavior at a deeper level.
+
+4.2 Pattern: Algorithmic Complexity Underestimation
+------------------------------------------------------------------------
+Example: regex-chess (89 steps, 4.1M tokens, reward=0)
+
+The agent attempts to implement chess move generation using only
+regex patterns. This is an extremely constrained problem that likely
+requires deep algorithmic insight.
+
+Agent approach: Start with simple patterns, test, add complexity
+Issues:
+- Started with position-specific hardcoded patterns (works for test)
+- Failed to generalize to arbitrary positions
+- Kept adding patches instead of redesigning approach
+- Never achieved the fundamental insight needed
+
+4.3 Pattern: Optimization Tasks at Performance Boundaries
+------------------------------------------------------------------------
+Example: largest-eigenval (35 steps, 370k tokens, reward=0 in one run)
+
+Task: Optimize eigenvalue computation to be faster than numpy reference
+
+Agent approach:
+- Tried power iteration (too slow due to Python overhead)
+- Tried scipy alternatives (slower than numpy)
+- Tried numba JIT (didn't help for small matrices)
+- Tried micro-optimizations (caching, avoiding temps)
+
+Issue: The task requires beating a highly optimized LAPACK
+implementation. Success is marginal and non-deterministic - one run
+passed, one failed by 0.000001s difference.
+
+4.4 Pattern: Missing Domain Expertise
+------------------------------------------------------------------------
+Example: winning-avg-corewars (reward=0)
+
+The agent created a CoreWars warrior but achieved 0% win rate
+against all opponents (stone, vampire, paper, snake, g2-clear).
+
+Issue: CoreWars is a specialized domain requiring knowledge of:
+- Redcode assembly language
+- Common warrior strategies
+- Counter-strategies for specific opponents
+
+The agent wrote syntactically valid code but lacked strategic depth.
+
+4.5 Pattern: Correct Output, Wrong Format/Precision
+------------------------------------------------------------------------
+Example: mteb-retrieve (8 steps, 19k tokens, reward=0)
+
+Task: Find 5th highest cosine similarity document for a query
+
+Agent approach: Correctly implemented similarity search, found answer
+Result: Test failed silently (no detailed failure message in logs)
+
+Likely issue: Subtle differences in:
+- Tokenization handling
+- Floating point precision
+- Tie-breaking logic
+- Model revision-specific behavior
+
+================================================================================
+5. TOKEN USAGE & RESOURCE PATTERNS
+================================================================================
+
+5.1 Token Usage Distribution
+------------------------------------------------------------------------
+Successful trials (avg):     ~250k input tokens, ~3k output tokens
+Failed trials (avg):         ~2M+ input tokens, ~40k output tokens
+
+High token usage correlates strongly with failure - the agent keeps
+trying more things without success.
+
+5.2 Extreme Token Usage Cases
+------------------------------------------------------------------------
+regex-chess:              4.1M input tokens (failed)
+break-filter-js-from-html: 2.6M input tokens (failed)
+path-tracing-reverse:     1.3M input tokens (failed)
+
+These tasks consumed 10-20x the tokens of successful tasks.
+
+5.3 Efficient Success Cases
+------------------------------------------------------------------------
+mteb-retrieve:            19k tokens (8 steps) - fast but wrong
+log-summary-date-ranges:  385k tokens (16 steps) - fast and correct
+
+The fastest successful tasks were those where the agent:
+1. Understood the problem quickly
+2. Wrote working code on first attempt
+3. Verified and completed without iteration
+
+================================================================================
+6. TASK-BY-TASK DETAILED ANALYSIS
+================================================================================
+
+6.1 log-summary-date-ranges (SUCCESS 2/2)
+------------------------------------------------------------------------
+A straightforward log parsing task. Agent:
+1. Explored log file structure
+2. Wrote Python script to count severities
+3. Verified output manually
+Clean execution, no backtracking needed.
+
+6.2 regex-chess (FAIL 0/2)
+------------------------------------------------------------------------
+Implement chess move generation with only regex.
+Run 1: DaytonaError (infrastructure)
+Run 2: 89 steps, 4.1M tokens, implemented partial solution
+
+Agent got initial position working (20/20 moves) but failed
+to generalize. Chess has complex rules (castling, en passant,
+check detection) that are extremely hard to encode in regex.
+
+6.3 path-tracing (FAIL 0/2)
+------------------------------------------------------------------------
+Reverse engineer a path tracer and recreate in C under 2k gzip.
+Both runs: Timeout after 1800s
+
+Agent correctly identified it as a path tracer rendering
+800x600 images but struggled with the specific rendering
+math and optimizations needed for the size constraint.
+
+6.4 winning-avg-corewars (FAIL 0/2)
+------------------------------------------------------------------------
+Write a CoreWars warrior beating 5 opponents at various thresholds.
+
+Results:
+- vs stone.red: 0/100 wins (needed 75%+)
+- vs vampire.red: 52/100 wins (needed 75%+)
+- vs paper.red: 43/100 wins (needed 75%+)
+- vs snake.red: 0/100 wins (needed 33%+)
+- vs g2-clear.red: 0/100 wins (needed 33%+)
+
+Agent lacked CoreWars domain expertise to write effective warriors.
+
+6.5 largest-eigenval (MIXED 1/2)
+------------------------------------------------------------------------
+Optimize eigenvalue computation to beat numpy.
+
+Run 1: SUCCESS - Passed all tests
+Run 2: FAIL - Failed test_speedup[8] by 0.000001s margin
+
+This task has inherent non-determinism in timing. The agent's
+solution is functionally correct but performance varies by run.
+
+6.6 merge-diff-arc-agi-task (FAIL 0/2)
+------------------------------------------------------------------------
+Merge git branches and implement algorithm from examples.json.
+
+Agent successfully:
+- Set up git repo
+- Fetched and merged branches
+- Identified the transformation pattern
+
+Failed because:
+- Misidentified the exact transformation formula
+- ARC-AGI style tasks require precise pattern recognition
+- Close but not exact implementation
+
+================================================================================
+7. KEY INSIGHTS & RECOMMENDATIONS
+================================================================================
+
+7.1 Infrastructure Improvements
+------------------------------------------------------------------------
+1. Fix JSON parsing truncation bug causing ValueErrors
+2. Implement context window management to prevent 200k+ token overflow
+3. Add retry logic for transient infrastructure errors
+
+7.2 Agent Improvements
+------------------------------------------------------------------------
+1. Better early termination when stuck in loops
+   - Detect repeated failure patterns
+   - Suggest step-back reasoning
+
+2. Domain knowledge enhancement
+   - For specialized tasks (CoreWars, cryptanalysis)
+   - Could use tool for domain-specific documentation
+
+3. Optimization task handling
+   - Understand baseline performance limits
+   - Know when "good enough" vs "impossible to beat"
+
+4. Better test result interpretation
+   - Parse failure messages more carefully
+   - Understand what specifically failed
+
+7.3 Benchmark Observations
+------------------------------------------------------------------------
+1. Some tasks (path-tracing, regex-chess) may be near impossible
+   for current models without extreme context/time
+
+2. Optimization tasks with tight margins are non-deterministic
+
+3. Domain-specific tasks require prior knowledge not in training
+
+4. XSS bypass task may have multiple valid solutions not in test
+
+================================================================================
+8. STATISTICAL SUMMARY
+================================================================================
+
+Task Categories by Outcome:
+
+CONSISTENTLY SUCCESSFUL (7 tasks):
+- log-summary-date-ranges, pytorch-model-cli, portfolio-optimization,
+  modernize-scientific-stack, pypi-server, custom-memory-heap-crash,
+  prove-plus-comm
+
+CONSISTENTLY FAILED (10 tasks):
+- path-tracing, path-tracing-reverse, torch-tensor-parallelism,
+  caffe-cifar-10, feal-linear-cryptanalysis, regex-chess,
+  winning-avg-corewars, merge-diff-arc-agi-task, mteb-retrieve,
+  break-filter-js-from-html
+
+VARIABLE/PARTIAL SUCCESS (8 tasks):
+- largest-eigenval, gpt2-codegolf, llm-inference-batching-scheduler,
+  adaptive-rejection-sampler, reshard-c4-data, write-compressor,
+  password-recovery, distribution-search
+
+Failure Mode Distribution:
+- Timeout: 22% of all trials
+- Token limit: 10% of all trials
+- JSON parsing bug: 12% of all trials
+- Infrastructure: 4% of all trials
+- Completed but wrong: 44% of all trials
+
+================================================================================
+9. CONCLUSION
+================================================================================
+
+Claude Sonnet 4 achieves 28% success rate on Terminal-Bench 2.0's first 25
+tasks. The model excels at well-defined programming tasks with clear
+specifications (log parsing, CLI tools, standard optimization) but struggles
+with:
+
+1. Highly constrained algorithmic problems (regex-chess)
+2. Domain-specific expertise requirements (CoreWars, cryptanalysis)
+3. Tasks requiring precise numerical matching under time pressure
+4. Reverse engineering complex systems (path tracing)
+5. Security exploitation tasks (XSS bypass)
+
+Infrastructure issues (token limits, JSON parsing bugs) account for
+approximately 1/3 of all failures, suggesting potential improvement
+with better harness engineering.
+
+The agent demonstrates good problem decomposition and systematic
+exploration but lacks the ability to recognize when an approach is
+fundamentally flawed and needs complete redesign rather than
+incremental fixes.
+
+================================================================================
+END OF ANALYSIS
+================================================================================

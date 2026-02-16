@@ -1,0 +1,87 @@
+{
+    "id": "8eddd577-fdba-4f9a-82a5-6e89214c589c",
+    "task_name": "adaptive-rejection-sampler",
+    "trial_name": "adaptive-rejection-sampler__tLSYXNt",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/sonnet_eval/adaptive-rejection-sampler__tLSYXNt",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "adaptive-rejection-sampler"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "4fde6e809c475b000ae3ea4135f906ffe4775bccae7dafd0b123f4ecc9fcf697",
+    "config": {
+        "task": {
+            "path": "adaptive-rejection-sampler",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "adaptive-rejection-sampler__tLSYXNt",
+        "trials_dir": "jobs/sonnet_eval",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Basemodel.harbor_agent:PydanticAIMCPAgent",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "6c42c51d-b715-4233-87e3-bbd4d6edaa97"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "exception_info": {
+        "exception_type": "ValueError",
+        "exception_message": "EOF while parsing an object at line 1 column 21",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 362, in run\n    await self._execute_agent()\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 251, in _execute_agent\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/pydantic_model/Basemodel/harbor_agent.py\", line 378, in run\n    async for event in agent.run_stream_events(instruction, deps=deps, usage_limits=usage_limits):\n    ...<27 lines>...\n                    traj_logger.on_text(output)\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py\", line 974, in _run_stream_events\n    result = await task\n             ^^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py\", line 949, in run_agent\n    return await self.run(\n           ^^^^^^^^^^^^^^^\n    ...<15 lines>...\n    )\n    ^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py\", line 278, in run\n    async with node.stream(agent_run.ctx) as stream:\n               ~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py\", line 214, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py\", line 467, in stream\n    async with ctx.deps.model.request_stream(\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        message_history, model_settings, model_request_parameters, run_context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as streamed_response:\n    ^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py\", line 214, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py\", line 330, in request_stream\n    response = await self._messages_create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        messages, True, cast(AnthropicModelSettings, model_settings or {}), model_request_parameters\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py\", line 406, in _messages_create\n    system_prompt, anthropic_messages = await self._map_message(messages, model_request_parameters, model_settings)\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py\", line 764, in _map_message\n    input=response_part.args_as_dict(),\n          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/messages.py\", line 1217, in args_as_dict\n    args = pydantic_core.from_json(self.args)\nValueError: EOF while parsing an object at line 1 column 21\n",
+        "occurred_at": "2026-01-31T16:11:32.639586"
+    },
+    "started_at": "2026-01-31T10:35:10.914768Z",
+    "finished_at": "2026-01-31T10:41:33.557040Z",
+    "environment_setup": {
+        "started_at": "2026-01-31T10:35:10.917978Z",
+        "finished_at": "2026-01-31T10:35:14.436166Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-01-31T10:35:14.436185Z",
+        "finished_at": "2026-01-31T10:35:15.846716Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-01-31T10:35:15.846805Z",
+        "finished_at": "2026-01-31T10:41:31.873905Z"
+    },
+    "verifier": null
+}

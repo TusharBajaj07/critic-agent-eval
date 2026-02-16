@@ -1,0 +1,100 @@
+Creating new AsyncDaytona client
+Using prebuilt image: alexgshaw/gpt2-codegolf:20251031
+Using prebuilt image: alexgshaw/llm-inference-batching-scheduler:20251031
+Using prebuilt image: alexgshaw/break-filter-js-from-html:20251031
+Using prebuilt image: alexgshaw/reshard-c4-data:20251031
+Using prebuilt image: alexgshaw/write-compressor:20251031
+Using prebuilt image: alexgshaw/merge-diff-arc-agi-task:20251031
+Using prebuilt image: alexgshaw/winning-avg-corewars:20251031
+Trial reshard-c4-data__KVsHMSA failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 226047 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFMcJigiRW3L6ShQuD4'}
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/log-summary-date-ranges:20251031
+Trial gpt2-codegolf__Mpj2Z9W failed: EOF while parsing an object at line 1 column 22
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/pytorch-model-cli:20251031
+Using prebuilt image: alexgshaw/largest-eigenval:20251031
+Trial llm-inference-batching-scheduler__KhoFkab failed: EOF while parsing an object at line 1 column 48
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/password-recovery:20251031
+Trial write-compressor__iyxJznA failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 213184 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFaKnuUupyxm6NmLVhb'}
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/portfolio-optimization:20251031
+Trial password-recovery__LCrnuvB failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 227981 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFeX1CoMpFAxUuF6v7D'}
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/path-tracing-reverse:20251031
+Using prebuilt image: alexgshaw/regex-chess:20251031
+Using prebuilt image: alexgshaw/modernize-scientific-stack:20251031
+Using prebuilt image: alexgshaw/torch-tensor-parallelism:20251031
+Using prebuilt image: alexgshaw/path-tracing:20251031
+Using prebuilt image: alexgshaw/prove-plus-comm:20251031
+Trial regex-chess__4JpxxbF failed: Failed to execute session command: 
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/feal-linear-cryptanalysis:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/caffe-cifar-10:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/distribution-search:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/mteb-retrieve:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/pypi-server:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/custom-memory-heap-crash:20251031
+Using prebuilt image: alexgshaw/adaptive-rejection-sampler:20251031
+Using prebuilt image: alexgshaw/gpt2-codegolf:20251031
+Using prebuilt image: alexgshaw/llm-inference-batching-scheduler:20251031
+Using prebuilt image: alexgshaw/break-filter-js-from-html:20251031
+Using prebuilt image: alexgshaw/reshard-c4-data:20251031
+Trial llm-inference-batching-scheduler__L4aWMqG failed: EOF while parsing an object at line 1 column 44
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/write-compressor:20251031
+Trial adaptive-rejection-sampler__tLSYXNt failed: EOF while parsing an object at line 1 column 21
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/merge-diff-arc-agi-task:20251031
+Using prebuilt image: alexgshaw/winning-avg-corewars:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/log-summary-date-ranges:20251031
+Using prebuilt image: alexgshaw/pytorch-model-cli:20251031
+Using prebuilt image: alexgshaw/largest-eigenval:20251031
+Using prebuilt image: alexgshaw/password-recovery:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/portfolio-optimization:20251031
+Trial password-recovery__Hx5YDSQ failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 229162 tokens > 200000 maximum'}, 'request_id': 'req_011CXfLRMG3ESoKPWQahJwWE'}
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/path-tracing-reverse:20251031
+Using prebuilt image: alexgshaw/regex-chess:20251031
+Trial distribution-search__42VXB5k failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 224927 tokens > 200000 maximum'}, 'request_id': 'req_011CXfLcMHakWk7vVWTMk3oR'}
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/modernize-scientific-stack:20251031
+Using prebuilt image: alexgshaw/torch-tensor-parallelism:20251031
+Using prebuilt image: alexgshaw/path-tracing:20251031
+Using prebuilt image: alexgshaw/prove-plus-comm:20251031
+Using prebuilt image: alexgshaw/feal-linear-cryptanalysis:20251031
+Trial feal-linear-cryptanalysis__uTEZT5u failed: Failed to create session: 
+Trial feal-linear-cryptanalysis__ac3Grkd failed: 
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/caffe-cifar-10:20251031
+Not retrying trial because the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/distribution-search:20251031
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Using prebuilt image: alexgshaw/mteb-retrieve:20251031
+Using prebuilt image: alexgshaw/pypi-server:20251031
+Using prebuilt image: alexgshaw/custom-memory-heap-crash:20251031
+Using prebuilt image: alexgshaw/adaptive-rejection-sampler:20251031
+Trial distribution-search__UDrjLSx failed: EOF while parsing an object at line 1 column 35
+Not retrying trial because the maximum number of retries has been reached
+Trial adaptive-rejection-sampler__phB7guX failed: EOF while parsing an object at line 1 column 21
+Not retrying trial because the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached

@@ -1,0 +1,89 @@
+{
+    "id": "199279df-329b-4dce-bfbd-55fe0284975e",
+    "task_name": "regex-chess",
+    "trial_name": "regex-chess__99Ekxmn",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/v5_criticbase_show/regex-chess__99Ekxmn",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "regex-chess"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "166af5ebdc4a297de26bf4390f3c9a222238ac47218a665fcb1fb3110a1ac0f1",
+    "config": {
+        "task": {
+            "path": "regex-chess",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "regex-chess__99Ekxmn",
+        "trials_dir": "jobs/v5_criticbase_show",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Criticbase.harbor_agent_v5:PydanticAIMCPAgentWithCritics",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "d8cd3966-ed91-4c6d-ac2a-0dd9459e7846"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp-with-critics",
+        "version": "0.3.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 403733,
+        "n_cache_tokens": null,
+        "n_output_tokens": 14747,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-02-15T23:10:06.381113Z",
+    "finished_at": "2026-02-15T23:19:27.389807Z",
+    "environment_setup": {
+        "started_at": "2026-02-15T23:10:06.395215Z",
+        "finished_at": "2026-02-15T23:10:15.276208Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-02-15T23:10:15.276322Z",
+        "finished_at": "2026-02-15T23:10:37.521608Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-02-15T23:10:37.521831Z",
+        "finished_at": "2026-02-15T23:18:47.869204Z"
+    },
+    "verifier": {
+        "started_at": "2026-02-15T23:18:47.869698Z",
+        "finished_at": "2026-02-15T23:19:24.536900Z"
+    }
+}

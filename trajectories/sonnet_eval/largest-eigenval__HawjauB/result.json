@@ -1,0 +1,89 @@
+{
+    "id": "d1cab74c-8950-49e2-a5ad-40c4dd0f2dd6",
+    "task_name": "largest-eigenval",
+    "trial_name": "largest-eigenval__HawjauB",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/sonnet_eval/largest-eigenval__HawjauB",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "largest-eigenval"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "7d9e8c734dc7ccaa01db7fe48f36a6a49d6827d6fd47fe043cb5f4fe3b0a3fd0",
+    "config": {
+        "task": {
+            "path": "largest-eigenval",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "largest-eigenval__HawjauB",
+        "trials_dir": "jobs/sonnet_eval",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Basemodel.harbor_agent:PydanticAIMCPAgent",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "6c42c51d-b715-4233-87e3-bbd4d6edaa97"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 165961,
+        "n_cache_tokens": null,
+        "n_output_tokens": 8826,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-01-31T09:52:39.127383Z",
+    "finished_at": "2026-01-31T09:56:48.240579Z",
+    "environment_setup": {
+        "started_at": "2026-01-31T09:52:39.131984Z",
+        "finished_at": "2026-01-31T09:52:44.395234Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-01-31T09:52:44.395263Z",
+        "finished_at": "2026-01-31T09:52:51.778769Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-01-31T09:52:51.778869Z",
+        "finished_at": "2026-01-31T09:56:38.966215Z"
+    },
+    "verifier": {
+        "started_at": "2026-01-31T09:56:39.672069Z",
+        "finished_at": "2026-01-31T09:56:47.406479Z"
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "id": "d8cd3966-ed91-4c6d-ac2a-0dd9459e7846",
+    "started_at": "2026-02-16T04:12:41.982180",
+    "finished_at": "2026-02-16T05:32:41.706230",
+    "n_total_trials": 25,
+    "stats": {
+        "n_trials": 25,
+        "n_errors": 14,
+        "evals": {
+            "pydantic-ai-mcp-with-critics__terminal-bench": {
+                "n_trials": 16,
+                "n_errors": 14,
+                "metrics": [
+                    {
+                        "mean": 0.32
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "gpt2-codegolf__VCzBE6U",
+                            "write-compressor__pyAPKBA",
+                            "path-tracing-reverse__6PVMHWF",
+                            "regex-chess__99Ekxmn",
+                            "path-tracing__8bVyMoL",
+                            "caffe-cifar-10__9nJZ42j",
+                            "mteb-retrieve__JVZ8DcV",
+                            "adaptive-rejection-sampler__sxKVXNn"
+                        ],
+                        "1.0": [
+                            "merge-diff-arc-agi-task__926ztMv",
+                            "log-summary-date-ranges__Fr7Gjwu",
+                            "pytorch-model-cli__9Mnjdcm",
+                            "password-recovery__qNBX94V",
+                            "portfolio-optimization__TpUZ7NL",
+                            "modernize-scientific-stack__qY2LHy3",
+                            "prove-plus-comm__38pQVWy",
+                            "pypi-server__bD7J4CN"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "gpt2-codegolf__VCzBE6U",
+                        "break-filter-js-from-html__UavA9EE",
+                        "write-compressor__pyAPKBA",
+                        "pytorch-model-cli__9Mnjdcm",
+                        "path-tracing__8bVyMoL",
+                        "caffe-cifar-10__9nJZ42j"
+                    ],
+                    "RuntimeError": [
+                        "llm-inference-batching-scheduler__j9mxNkg",
+                        "reshard-c4-data__YhvpN5D",
+                        "torch-tensor-parallelism__sbnRzM2",
+                        "feal-linear-cryptanalysis__sqtZHQL",
+                        "distribution-search__5j3oeWz"
+                    ],
+                    "AttributeError": [
+                        "winning-avg-corewars__BcxJK6k",
+                        "largest-eigenval__wkJvxaB",
+                        "custom-memory-heap-crash__hYfSpth"
+                    ]
+                }
+            }
+        }
+    }
+}

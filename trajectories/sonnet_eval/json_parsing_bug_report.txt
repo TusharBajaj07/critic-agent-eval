@@ -1,0 +1,292 @@
+================================================================================
+JSON PARSING BUG ANALYSIS REPORT
+================================================================================
+
+Date: 2026-01-31
+Affected Trials: 6 of 50 (12%)
+pydantic-ai Version: 1.51.0
+
+================================================================================
+1. AFFECTED TRIALS
+================================================================================
+
+Trial Name                              Error Column Position
+---------------------------------------------------------------------
+gpt2-codegolf__Mpj2Z9W                  column 22
+llm-inference-batching-scheduler__KhoFkab  column 48
+llm-inference-batching-scheduler__L4aWMqG  column 48
+adaptive-rejection-sampler__tLSYXNt     column 21
+adaptive-rejection-sampler__phB7guX     column 21
+distribution-search__UDrjLSx            column 35
+
+================================================================================
+2. ERROR PATTERN
+================================================================================
+
+Exception Type: ValueError
+Message: "EOF while parsing an object at line 1 column XX"
+
+Stack Trace (simplified):
+```
+harbor_agent.py:378 in run
+  async for event in agent.run_stream_events(...)
+
+pydantic_ai/agent/abstract.py:278 in run
+  async with node.stream(agent_run.ctx) as stream:
+
+pydantic_ai/models/anthropic.py:330 in request_stream
+  response = await self._messages_create(...)
+
+pydantic_ai/models/anthropic.py:406 in _messages_create
+  system_prompt, anthropic_messages = await self._map_message(...)
+
+pydantic_ai/models/anthropic.py:764 in _map_message
+  input=response_part.args_as_dict(),   # <-- CRASH HERE
+
+pydantic_ai/messages.py:1217 in args_as_dict
+  args = pydantic_core.from_json(self.args)  # <-- JSON parse fails
+ValueError: EOF while parsing an object
+```
+
+================================================================================
+3. ROOT CAUSE ANALYSIS
+================================================================================
+
+The error occurs during MESSAGE HISTORY RECONSTRUCTION, not during the
+initial tool call. Here's the sequence:
+
+Step 1: Agent makes API request #N
+Step 2: Model responds with a tool call (streaming)
+Step 3: Tool call arguments arrive as JSON deltas (BetaInputJSONDelta)
+Step 4: Deltas are accumulated by appending strings:
+        `updated_json = (part.args or '') + self.args_delta`
+        (pydantic_ai/messages.py:1836)
+Step 5: The accumulated JSON string is stored in ToolCallPart.args
+Step 6: Tool is executed, result returned
+Step 7: Agent makes API request #N+1
+Step 8: pydantic-ai reconstructs message history for the new request
+Step 9: For each previous ToolCallPart, it calls args_as_dict() to
+        convert args back to a dict (anthropic.py:764)
+Step 10: args_as_dict() calls pydantic_core.from_json(self.args)
+Step 11: **CRASH** - The stored args string is truncated/incomplete JSON
+
+================================================================================
+4. WHY IS THE JSON TRUNCATED?
+================================================================================
+
+The truncation happens during Step 3-4 (streaming accumulation). Possible
+causes:
+
+4.1 MOST LIKELY: Streaming Interruption
+--------------------------------------------------------------------
+The Anthropic API streams tool call arguments as `BetaInputJSONDelta`
+events. If the stream is interrupted before the complete JSON is sent:
+- Network timeout
+- API rate limit
+- Connection drop
+- Server-side error
+
+The pydantic-ai library accumulates whatever deltas arrive, and if the
+stream ends prematurely, you get partial JSON like:
+  `{"command": "cat foo`  (missing closing `"}`)
+
+4.2 POSSIBLE: Race Condition in Event Processing
+--------------------------------------------------------------------
+The streaming event loop in harbor_agent.py:378 processes events
+asynchronously. If there's a race between:
+- Processing a tool call event
+- The stream being closed
+
+The args might be stored incomplete.
+
+4.3 POSSIBLE: API Response Truncation
+--------------------------------------------------------------------
+The Anthropic API might be returning truncated tool call arguments
+due to:
+- Internal model errors
+- Token limit during tool call generation
+- Server-side timeout
+
+================================================================================
+5. EVIDENCE ANALYSIS
+================================================================================
+
+5.1 Column Positions
+--------------------------------------------------------------------
+Error columns: 21, 22, 35, 48
+
+These are all very small positions (~20-50 chars). Tool call arguments
+typically look like:
+  `{"command": "some bash command here..."}`
+
+Column 21 would be around the start of the value:
+  `{"command": "some ba`
+            ^21
+
+This suggests the JSON is getting cut off very early, possibly:
+- Right after the opening of a string value
+- In the middle of the first argument
+
+5.2 Task Correlation
+--------------------------------------------------------------------
+The 6 affected trials span 4 different tasks:
+- gpt2-codegolf
+- llm-inference-batching-scheduler
+- adaptive-rejection-sampler
+- distribution-search
+
+No obvious pattern in task type. These tasks ran at various times
+during the ~2-hour evaluation window.
+
+5.3 Timing
+--------------------------------------------------------------------
+adaptive-rejection-sampler__tLSYXNt ran for ~6 minutes before crashing,
+meaning multiple successful tool calls happened before the error.
+This rules out systemic issues and points to intermittent failures.
+
+================================================================================
+6. REPRODUCTION HYPOTHESIS
+================================================================================
+
+The bug likely requires:
+1. High API load (7 concurrent trials running)
+2. Network latency/instability
+3. Long-running sessions with many tool calls
+4. Unlucky timing of stream interruption
+
+This explains why it affects 12% of trials randomly across different
+task types.
+
+================================================================================
+7. CODE LOCATION ANALYSIS
+================================================================================
+
+7.1 Where JSON is stored (pydantic_ai/messages.py:1836):
+```python
+def _apply_to_part(self, part: ToolCallPart | BuiltinToolCallPart):
+    ...
+    if isinstance(self.args_delta, str):
+        if isinstance(part.args, dict):
+            raise UnexpectedModelBehavior(...)
+        updated_json = (part.args or '') + self.args_delta  # <-- Accumulation
+        part = replace(part, args=updated_json)             # <-- Storage
+```
+
+7.2 Where JSON is parsed (pydantic_ai/messages.py:1217):
+```python
+def args_as_dict(self) -> dict[str, Any]:
+    if not self.args:
+        return {}
+    if isinstance(self.args, dict):
+        return self.args
+    args = pydantic_core.from_json(self.args)  # <-- CRASH if incomplete
+    assert isinstance(args, dict), 'args should be a dict'
+    return cast(dict[str, Any], args)
+```
+
+7.3 Where JSON parsing is triggered (anthropic.py:764):
+```python
+elif isinstance(response_part, ToolCallPart):
+    tool_use_block_param = BetaToolUseBlockParam(
+        id=_guard_tool_call_id(t=response_part),
+        type='tool_use',
+        name=response_part.tool_name,
+        input=response_part.args_as_dict(),  # <-- Triggers parsing
+    )
+```
+
+================================================================================
+8. FIX RECOMMENDATIONS
+================================================================================
+
+8.1 IMMEDIATE WORKAROUND (in harbor_agent.py):
+--------------------------------------------------------------------
+Wrap the streaming loop with error handling to catch ValueError and
+retry the request, or validate JSON before storing:
+
+```python
+try:
+    async for event in agent.run_stream_events(...):
+        # Process events
+except ValueError as e:
+    if "EOF while parsing" in str(e):
+        # Log and retry, or recover gracefully
+        logger.error(f"JSON parsing error, possible stream truncation: {e}")
+        raise  # or implement retry logic
+```
+
+8.2 FIX IN PYDANTIC-AI (messages.py):
+--------------------------------------------------------------------
+Add JSON validation before storing accumulated args:
+
+```python
+def _apply_to_part(self, part: ToolCallPart | BuiltinToolCallPart):
+    ...
+    if isinstance(self.args_delta, str):
+        updated_json = (part.args or '') + self.args_delta
+
+        # Validate JSON is complete before storing
+        try:
+            # Try parsing to verify completeness
+            json.loads(updated_json)
+        except json.JSONDecodeError:
+            # JSON is incomplete - keep as-is, will be completed by next delta
+            pass
+
+        part = replace(part, args=updated_json)
+```
+
+8.3 FIX IN PYDANTIC-AI (args_as_dict):
+--------------------------------------------------------------------
+Add graceful error handling:
+
+```python
+def args_as_dict(self) -> dict[str, Any]:
+    if not self.args:
+        return {}
+    if isinstance(self.args, dict):
+        return self.args
+    try:
+        args = pydantic_core.from_json(self.args)
+    except ValueError as e:
+        # Log the truncated JSON for debugging
+        raise ValueError(
+            f"Tool call args are incomplete JSON: {self.args!r}"
+        ) from e
+    assert isinstance(args, dict), 'args should be a dict'
+    return cast(dict[str, Any], args)
+```
+
+================================================================================
+9. SHOULD THIS BE REPORTED UPSTREAM?
+================================================================================
+
+YES - This appears to be a bug in pydantic-ai's handling of interrupted
+streaming responses. The library should either:
+
+1. Validate JSON completeness before storing
+2. Handle incomplete JSON gracefully during reconstruction
+3. Detect stream interruptions and mark the tool call as failed
+
+Recommended: File an issue at https://github.com/pydantic/pydantic-ai
+with this analysis and a minimal reproduction case.
+
+================================================================================
+10. SUMMARY
+================================================================================
+
+The JSON parsing bug is caused by:
+
+1. Streaming tool call arguments arriving via BetaInputJSONDelta events
+2. Stream interruption (network/API issue) causing incomplete JSON
+3. Incomplete JSON being stored in ToolCallPart.args
+4. Later request fails when reconstructing message history
+
+This is NOT an agent issue - it's an infrastructure/library issue in
+pydantic-ai's handling of interrupted streaming responses.
+
+Impact: 12% of trials (6/50) failed due to this bug.
+
+================================================================================
+END OF REPORT
+================================================================================

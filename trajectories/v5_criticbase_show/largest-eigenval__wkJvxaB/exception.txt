@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py", line 5205, in run
+    escalated = check_escalated_concerns(orchestrator.state)
+  File "/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py", line 2862, in check_escalated_concerns
+    if c.critic_type == concern.critic_type
+       ^^^^^^^^^^^^^
+AttributeError: 'CriticConcern' object has no attribute 'critic_type'

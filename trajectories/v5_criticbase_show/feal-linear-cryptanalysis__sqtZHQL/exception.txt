@@ -1,0 +1,139 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py", line 5047, in run
+    result = await agent.run(
+             ^^^^^^^^^^^^^^^^
+        current_prompt, deps=deps, usage_limits=usage_limits, model_settings=model_settings
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 259, in run
+    async with self.iter(
+               ~~~~~~~~~^
+        user_prompt=user_prompt,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        builtin_tools=builtin_tools,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as agent_run:
+    ^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 235, in __aexit__
+    await self.gen.athrow(value)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/__init__.py", line 707, in iter
+    async with graph.iter(
+               ~~~~~~~~~~^
+        inputs=user_prompt_node,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        infer_name=False,
+        ^^^^^^^^^^^^^^^^^
+    ) as graph_run:
+    ^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 235, in __aexit__
+    await self.gen.athrow(value)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 270, in iter
+    async with GraphRun[StateT, DepsT, OutputT](
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        graph=self,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        traceparent=traceparent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as graph_run:
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 423, in __aexit__
+    await self._async_exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 768, in __aexit__
+    raise exc
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 749, in __aexit__
+    cb_suppress = cb(*exc_details)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 981, in _unwrap_exception_groups
+    raise exception
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 750, in _run_tracked_task
+    result = await self._run_task(t_)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/graph.py", line 782, in _run_task
+    output = await node.call(step_context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_graph/beta/step.py", line 253, in _call_node
+    return await node.run(GraphRunContext(state=ctx.state, deps=ctx.deps))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 593, in run
+    async with self.stream(ctx):
+               ~~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 607, in stream
+    async for _event in stream:
+        pass
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 744, in _run_stream
+    async for event in self._events_iterator:
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 705, in _run_stream
+    async for event in self._handle_tool_calls(ctx, tool_calls):
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 760, in _handle_tool_calls
+    async for event in process_tool_calls(
+    ...<9 lines>...
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1006, in process_tool_calls
+    async for event in _call_tools(
+    ...<11 lines>...
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1156, in _call_tools
+    if event := await handle_call_or_result(coro_or_task=task, index=index):  # pyright: ignore[reportArgumentType]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1107, in handle_call_or_result
+    (await coro_or_task) if inspect.isawaitable(coro_or_task) else coro_or_task.result()
+     ^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1199, in _call_tool
+    tool_result = await tool_manager.handle_call(tool_call)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 153, in handle_call
+    return await self._call_function_tool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 290, in _call_function_tool
+    tool_result = await self._call_tool(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 212, in _call_tool
+    return await self.toolset.call_tool(name, args_dict, ctx, tool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/toolsets/combined.py", line 90, in call_tool
+    return await tool.source_toolset.call_tool(name, tool_args, ctx, tool.source_tool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/toolsets/function.py", line 383, in call_tool
+    return await tool.call_func(tool_args, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_function_schema.py", line 53, in call
+    return await function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py", line 4920, in run_eval
+    result = await ctx.deps.environment.exec(command, timeout_sec=300)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/src/harbor/environments/docker/docker.py", line 295, in exec
+    return await self._run_docker_compose_command(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        exec_command, check=False, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/src/harbor/environments/docker/docker.py", line 172, in _run_docker_compose_command
+    raise RuntimeError(f"Command timed out after {timeout_sec} seconds")
+RuntimeError: Command timed out after 300 seconds

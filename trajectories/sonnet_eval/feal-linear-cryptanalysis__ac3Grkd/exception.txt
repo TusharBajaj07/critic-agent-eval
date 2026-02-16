@@ -1,0 +1,118 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 271, in __aiter__
+    async for part in self._httpcore_stream:
+        yield part
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 407, in __aiter__
+    raise exc from None
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 403, in __aiter__
+    async for part in self._stream:
+        yield part
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 342, in __aiter__
+    raise exc
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 334, in __aiter__
+    async for chunk in self._connection._receive_response_body(**kwargs):
+        yield chunk
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 203, in _receive_response_body
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.READ_NUM_BYTES, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_backends/anyio.py", line 32, in read
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Basemodel/harbor_agent.py", line 378, in run
+    async for event in agent.run_stream_events(instruction, deps=deps, usage_limits=usage_limits):
+    ...<27 lines>...
+                    traj_logger.on_text(output)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 974, in _run_stream_events
+    result = await task
+             ^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 949, in run_agent
+    return await self.run(
+           ^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 279, in run
+    await event_stream_handler(_agent_graph.build_run_context(agent_run.ctx), stream)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 944, in event_stream_handler
+    async for event in events:
+        await send_stream.send(event)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/__init__.py", line 978, in iterator_with_part_end
+    async for event in iterator:
+    ...<9 lines>...
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/__init__.py", line 954, in iterator_with_final_event
+    async for event in iterator:
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/models/anthropic.py", line 1184, in _get_event_iterator
+    async for event in self._response:
+    ...<136 lines>...
+            current_block = None
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_utils.py", line 369, in __anext__
+    return await anext(self._source_iter)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_streaming.py", line 185, in __aiter__
+    async for item in self._iterator:
+        yield item
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_streaming.py", line 199, in __stream__
+    async for sse in iterator:
+    ...<33 lines>...
+            )
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_streaming.py", line 189, in _iter_events
+    async for sse in self._decoder.aiter_bytes(self.response.aiter_bytes()):
+        yield sse
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_streaming.py", line 335, in aiter_bytes
+    async for chunk in self._aiter_chunks(iterator):
+    ...<5 lines>...
+                yield sse
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/anthropic/_streaming.py", line 346, in _aiter_chunks
+    async for chunk in iterator:
+    ...<4 lines>...
+                data = b""
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_models.py", line 997, in aiter_bytes
+    async for raw_bytes in self.aiter_raw():
+    ...<2 lines>...
+            yield chunk
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_models.py", line 1055, in aiter_raw
+    async for raw_stream_bytes in self.stream:
+    ...<2 lines>...
+            yield chunk
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_client.py", line 176, in __aiter__
+    async for chunk in self._stream:
+        yield chunk
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 270, in __aiter__
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadError

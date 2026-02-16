@@ -1,0 +1,101 @@
+{
+    "id": "6c42c51d-b715-4233-87e3-bbd4d6edaa97",
+    "started_at": "2026-01-31T15:19:59.560085",
+    "finished_at": "2026-01-31T17:08:23.826816",
+    "n_total_trials": 50,
+    "stats": {
+        "n_trials": 50,
+        "n_errors": 24,
+        "evals": {
+            "pydantic-ai-mcp__terminal-bench": {
+                "n_trials": 36,
+                "n_errors": 24,
+                "metrics": [
+                    {
+                        "mean": 0.28
+                    }
+                ],
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "break-filter-js-from-html__JbvNaA9",
+                            "merge-diff-arc-agi-task__t6gEqSZ",
+                            "winning-avg-corewars__Am2DHxd",
+                            "path-tracing-reverse__YdnjfMv",
+                            "torch-tensor-parallelism__7AhDKhd",
+                            "path-tracing__bDG2src",
+                            "prove-plus-comm__puqgdJv",
+                            "caffe-cifar-10__zAFMM9c",
+                            "mteb-retrieve__BoDtDgV",
+                            "gpt2-codegolf__BFLnqsy",
+                            "break-filter-js-from-html__CYDNnPD",
+                            "reshard-c4-data__KiQJm8t",
+                            "write-compressor__8LKjsy7",
+                            "merge-diff-arc-agi-task__VLqFtxD",
+                            "winning-avg-corewars__zM6ZLLj",
+                            "largest-eigenval__ztVfSRu",
+                            "path-tracing-reverse__gBBb5H9",
+                            "regex-chess__tV4GJKw",
+                            "torch-tensor-parallelism__mFmkpGN",
+                            "path-tracing__nAmv87j",
+                            "caffe-cifar-10__Swt2Crn",
+                            "mteb-retrieve__sdeSTLX"
+                        ],
+                        "1.0": [
+                            "log-summary-date-ranges__gLaTgmH",
+                            "pytorch-model-cli__NVVGRzd",
+                            "largest-eigenval__HawjauB",
+                            "portfolio-optimization__rgwQSib",
+                            "modernize-scientific-stack__eM6RspY",
+                            "pypi-server__PskX5Wa",
+                            "custom-memory-heap-crash__mjgC2Bg",
+                            "log-summary-date-ranges__bBPNYMd",
+                            "pytorch-model-cli__tiSAkse",
+                            "portfolio-optimization__KddgprQ",
+                            "modernize-scientific-stack__rXWA3KS",
+                            "prove-plus-comm__tUa3now",
+                            "pypi-server__mGYLpmQ",
+                            "custom-memory-heap-crash__W7LESgA"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "ValueError": [
+                        "gpt2-codegolf__Mpj2Z9W",
+                        "llm-inference-batching-scheduler__KhoFkab",
+                        "adaptive-rejection-sampler__tLSYXNt",
+                        "llm-inference-batching-scheduler__L4aWMqG",
+                        "distribution-search__UDrjLSx",
+                        "adaptive-rejection-sampler__phB7guX"
+                    ],
+                    "AgentTimeoutError": [
+                        "break-filter-js-from-html__JbvNaA9",
+                        "path-tracing-reverse__YdnjfMv",
+                        "torch-tensor-parallelism__7AhDKhd",
+                        "path-tracing__bDG2src",
+                        "prove-plus-comm__puqgdJv",
+                        "feal-linear-cryptanalysis__uTEZT5u",
+                        "caffe-cifar-10__zAFMM9c",
+                        "write-compressor__8LKjsy7",
+                        "torch-tensor-parallelism__mFmkpGN",
+                        "path-tracing__nAmv87j",
+                        "caffe-cifar-10__Swt2Crn"
+                    ],
+                    "ModelHTTPError": [
+                        "reshard-c4-data__KVsHMSA",
+                        "write-compressor__iyxJznA",
+                        "password-recovery__LCrnuvB",
+                        "distribution-search__42VXB5k",
+                        "password-recovery__Hx5YDSQ"
+                    ],
+                    "DaytonaError": [
+                        "regex-chess__4JpxxbF"
+                    ],
+                    "ReadError": [
+                        "feal-linear-cryptanalysis__ac3Grkd"
+                    ]
+                }
+            }
+        }
+    }
+}

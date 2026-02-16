@@ -1,0 +1,87 @@
+{
+    "id": "910524a6-a4b1-4703-ba17-bf5b83b04c6a",
+    "task_name": "largest-eigenval",
+    "trial_name": "largest-eigenval__wkJvxaB",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/v5_criticbase_show/largest-eigenval__wkJvxaB",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "largest-eigenval"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "7d9e8c734dc7ccaa01db7fe48f36a6a49d6827d6fd47fe043cb5f4fe3b0a3fd0",
+    "config": {
+        "task": {
+            "path": "largest-eigenval",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "largest-eigenval__wkJvxaB",
+        "trials_dir": "jobs/v5_criticbase_show",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Criticbase.harbor_agent_v5:PydanticAIMCPAgentWithCritics",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "d8cd3966-ed91-4c6d-ac2a-0dd9459e7846"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp-with-critics",
+        "version": "0.3.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "exception_info": {
+        "exception_type": "AttributeError",
+        "exception_message": "'CriticConcern' object has no attribute 'critic_type'",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 362, in run\n    await self._execute_agent()\n  File \"/Users/tusharbajaj/harbor/src/harbor/trial/trial.py\", line 251, in _execute_agent\n    await asyncio.wait_for(\n    ...<6 lines>...\n    )\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py\", line 507, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py\", line 5205, in run\n    escalated = check_escalated_concerns(orchestrator.state)\n  File \"/Users/tusharbajaj/harbor/pydantic_model/Criticbase/harbor_agent_v5.py\", line 2862, in check_escalated_concerns\n    if c.critic_type == concern.critic_type\n       ^^^^^^^^^^^^^\nAttributeError: 'CriticConcern' object has no attribute 'critic_type'\n",
+        "occurred_at": "2026-02-16T04:43:02.369918"
+    },
+    "started_at": "2026-02-15T22:59:40.526126Z",
+    "finished_at": "2026-02-15T23:13:10.948381Z",
+    "environment_setup": {
+        "started_at": "2026-02-15T22:59:40.528361Z",
+        "finished_at": "2026-02-15T22:59:41.094092Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-02-15T22:59:41.094136Z",
+        "finished_at": "2026-02-15T22:59:55.574183Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-02-15T22:59:55.574366Z",
+        "finished_at": "2026-02-15T23:13:02.365629Z"
+    },
+    "verifier": null
+}

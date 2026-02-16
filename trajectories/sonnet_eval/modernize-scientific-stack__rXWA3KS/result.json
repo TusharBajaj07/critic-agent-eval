@@ -1,0 +1,89 @@
+{
+    "id": "3d55396f-a838-473c-a33d-eb48a75342af",
+    "task_name": "modernize-scientific-stack",
+    "trial_name": "modernize-scientific-stack__rXWA3KS",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/sonnet_eval/modernize-scientific-stack__rXWA3KS",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "modernize-scientific-stack"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "7adc1cfbf5f90a260af478606d0286ccc9ca975fed4b14aee0c8c1d86cb7185e",
+    "config": {
+        "task": {
+            "path": "modernize-scientific-stack",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "modernize-scientific-stack__rXWA3KS",
+        "trials_dir": "jobs/sonnet_eval",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Basemodel.harbor_agent:PydanticAIMCPAgent",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "6c42c51d-b715-4233-87e3-bbd4d6edaa97"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 211422,
+        "n_cache_tokens": null,
+        "n_output_tokens": 7386,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-01-31T10:59:31.874529Z",
+    "finished_at": "2026-01-31T11:18:05.103759Z",
+    "environment_setup": {
+        "started_at": "2026-01-31T10:59:31.877559Z",
+        "finished_at": "2026-01-31T10:59:35.048396Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-01-31T10:59:35.048440Z",
+        "finished_at": "2026-01-31T10:59:37.643986Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-01-31T10:59:37.644054Z",
+        "finished_at": "2026-01-31T11:02:53.132308Z"
+    },
+    "verifier": {
+        "started_at": "2026-01-31T11:02:53.696289Z",
+        "finished_at": "2026-01-31T11:18:04.365147Z"
+    }
+}

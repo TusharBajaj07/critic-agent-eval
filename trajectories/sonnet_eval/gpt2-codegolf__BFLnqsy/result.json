@@ -1,0 +1,89 @@
+{
+    "id": "d152b457-6da7-4efd-9626-d861bea28c9e",
+    "task_name": "gpt2-codegolf",
+    "trial_name": "gpt2-codegolf__BFLnqsy",
+    "trial_uri": "file:///Users/tusharbajaj/harbor/jobs/sonnet_eval/gpt2-codegolf__BFLnqsy",
+    "task_id": {
+        "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+        "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+        "path": "gpt2-codegolf"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "c3dfea370953fe9b6cb53d368f1f242af2833cf1af623849bdaee8fe026b1cf1",
+    "config": {
+        "task": {
+            "path": "gpt2-codegolf",
+            "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+            "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "gpt2-codegolf__BFLnqsy",
+        "trials_dir": "jobs/sonnet_eval",
+        "timeout_multiplier": 1.0,
+        "agent": {
+            "name": null,
+            "import_path": "pydantic_model.Basemodel.harbor_agent:PydanticAIMCPAgent",
+            "model_name": "anthropic:claude-sonnet-4-20250514",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {}
+        },
+        "environment": {
+            "type": "daytona",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "job_id": "6c42c51d-b715-4233-87e3-bbd4d6edaa97"
+    },
+    "agent_info": {
+        "name": "pydantic-ai-mcp",
+        "version": "0.1.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": 47790,
+        "n_cache_tokens": null,
+        "n_output_tokens": 6570,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-01-31T10:35:18.255345Z",
+    "finished_at": "2026-01-31T10:37:12.485079Z",
+    "environment_setup": {
+        "started_at": "2026-01-31T10:35:18.258050Z",
+        "finished_at": "2026-01-31T10:35:21.618094Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-01-31T10:35:21.618112Z",
+        "finished_at": "2026-01-31T10:35:22.789852Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-01-31T10:35:22.789943Z",
+        "finished_at": "2026-01-31T10:37:00.401466Z"
+    },
+    "verifier": {
+        "started_at": "2026-01-31T10:37:00.960183Z",
+        "finished_at": "2026-01-31T10:37:11.575470Z"
+    }
+}

@@ -1,0 +1,2 @@
+Using prebuilt image: alexgshaw/llm-inference-batching-scheduler:20251031
+Trial llm-inference-batching-scheduler__KhoFkab failed: EOF while parsing an object at line 1 column 48

@@ -1,0 +1,91 @@
+Traceback (most recent call last):
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 362, in run
+    await self._execute_agent()
+  File "/Users/tusharbajaj/harbor/src/harbor/trial/trial.py", line 251, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Basemodel/harbor_agent.py", line 378, in run
+    async for event in agent.run_stream_events(instruction, deps=deps, usage_limits=usage_limits):
+    ...<27 lines>...
+                    traj_logger.on_text(output)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 974, in _run_stream_events
+    result = await task
+             ^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 949, in run_agent
+    return await self.run(
+           ^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 279, in run
+    await event_stream_handler(_agent_graph.build_run_context(agent_run.ctx), stream)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/agent/abstract.py", line 944, in event_stream_handler
+    async for event in events:
+        await send_stream.send(event)
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 744, in _run_stream
+    async for event in self._events_iterator:
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 705, in _run_stream
+    async for event in self._handle_tool_calls(ctx, tool_calls):
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 760, in _handle_tool_calls
+    async for event in process_tool_calls(
+    ...<9 lines>...
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1006, in process_tool_calls
+    async for event in _call_tools(
+    ...<11 lines>...
+        yield event
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1156, in _call_tools
+    if event := await handle_call_or_result(coro_or_task=task, index=index):  # pyright: ignore[reportArgumentType]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1107, in handle_call_or_result
+    (await coro_or_task) if inspect.isawaitable(coro_or_task) else coro_or_task.result()
+     ^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_agent_graph.py", line 1199, in _call_tool
+    tool_result = await tool_manager.handle_call(tool_call)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 153, in handle_call
+    return await self._call_function_tool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 290, in _call_function_tool
+    tool_result = await self._call_tool(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_tool_manager.py", line 212, in _call_tool
+    return await self.toolset.call_tool(name, args_dict, ctx, tool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/toolsets/combined.py", line 90, in call_tool
+    return await tool.source_toolset.call_tool(name, tool_args, ctx, tool.source_tool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/toolsets/function.py", line 383, in call_tool
+    return await tool.call_func(tool_args, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/pydantic_ai/_function_schema.py", line 53, in call
+    return await function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/pydantic_model/Basemodel/harbor_agent.py", line 326, in bash
+    result = await ctx.deps.environment.exec(command, timeout_sec=300)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tusharbajaj/harbor/src/harbor/environments/daytona.py", line 476, in exec
+    response = await self._sandbox.process.execute_session_command(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/daytona/_utils/errors.py", line 90, in async_wrapper
+    process_n_raise_exception(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/tusharbajaj/harbor/.venv/lib/python3.13/site-packages/daytona/_utils/errors.py", line 81, in process_n_raise_exception
+    raise DaytonaError(msg)  # pylint: disable=raise-missing-from
+    ^^^^^^^^^^^^^^^^^^^^^^^
+daytona.common.errors.DaytonaError: Failed to execute session command: 

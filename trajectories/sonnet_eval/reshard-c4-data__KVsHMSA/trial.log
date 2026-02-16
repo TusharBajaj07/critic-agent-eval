@@ -1,0 +1,2 @@
+Using prebuilt image: alexgshaw/reshard-c4-data:20251031
+Trial reshard-c4-data__KVsHMSA failed: status_code: 400, model_name: claude-sonnet-4-20250514, body: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 226047 tokens > 200000 maximum'}, 'request_id': 'req_011CXfFMcJigiRW3L6ShQuD4'}

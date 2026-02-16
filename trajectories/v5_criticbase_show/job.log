@@ -1,0 +1,29 @@
+Trial llm-inference-batching-scheduler__j9mxNkg failed: Command timed out after 120 seconds
+Trial reshard-c4-data__YhvpN5D failed: Command timed out after 120 seconds
+Not retrying trial because the maximum number of retries has been reached
+Not retrying trial because the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Trial break-filter-js-from-html__UavA9EE failed: No reward file found at jobs/v5_criticbase_show/break-filter-js-from-html__UavA9EE/verifier/reward.txt or jobs/v5_criticbase_show/break-filter-js-from-html__UavA9EE/verifier/reward.json
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Trial winning-avg-corewars__BcxJK6k failed: 'CriticConcern' object has no attribute 'critic_type'
+Not retrying trial because the maximum number of retries has been reached
+Trial largest-eigenval__wkJvxaB failed: 'CriticConcern' object has no attribute 'critic_type'
+Not retrying trial because the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Trial feal-linear-cryptanalysis__sqtZHQL failed: Command timed out after 300 seconds
+Not retrying trial because the maximum number of retries has been reached
+Trial torch-tensor-parallelism__sbnRzM2 failed: Command timed out after 300 seconds
+Not retrying trial because the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Trial distribution-search__5j3oeWz failed: Command timed out after 300 seconds
+Not retrying trial because the maximum number of retries has been reached
+Exception AgentTimeoutError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached
+Trial custom-memory-heap-crash__hYfSpth failed: 'CriticConcern' object has no attribute 'critic_type'
+Not retrying trial because the maximum number of retries has been reached
